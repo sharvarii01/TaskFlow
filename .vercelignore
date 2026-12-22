@@ -1,0 +1,10 @@
+# Never upload local secrets or dev databases to Vercel
+.env
+backend/.env
+frontend/.env
+.env.local
+.env.*.local
+backend/.mongo-data/
+node_modules/
+frontend/dist/
+.git/
