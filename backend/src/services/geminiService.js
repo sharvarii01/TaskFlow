@@ -6,7 +6,10 @@ const GEMINI_API_BASE = 'https://generativelanguage.googleapis.com/v1beta/models
 
 const getModelName = () => (process.env.GEMINI_MODEL || DEFAULT_MODEL).trim();
 
-const isGeminiConfigured = () => Boolean(process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY.trim());
+const getApiKey = () =>
+  (process.env.GEMINI_API_KEY || process.env.gemini_api_key || '').trim();
+
+const isGeminiConfigured = () => Boolean(getApiKey());
 
 const getDayBounds = (date = new Date()) => {
   const start = new Date(date);
@@ -324,7 +327,7 @@ const callGemini = async ({ systemInstruction, contents, jsonMode = false, tempe
   }
 
   const model = getModelName();
-  const url = `${GEMINI_API_BASE}/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(process.env.GEMINI_API_KEY.trim())}`;
+  const url = `${GEMINI_API_BASE}/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(getApiKey())}`;
 
   const body = {
     system_instruction: {
