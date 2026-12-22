@@ -7,6 +7,7 @@ import {
   ListTodo,
   LogOut,
   Settings,
+  Sparkles,
   X,
 } from 'lucide-react';
 import Logo from '../common/Logo';
@@ -48,6 +49,12 @@ export default function Sidebar({ open, onClose }) {
       to: '/tasks/completed',
       icon: CheckCircle2,
       count: stats.completed,
+    },
+    {
+      label: 'AI Assistant',
+      to: '/assistant',
+      icon: Sparkles,
+      badge: 'AI',
     },
     {
       label: 'Settings',
@@ -130,16 +137,29 @@ export default function Sidebar({ open, onClose }) {
                       />
                       <span>{item.label}</span>
                     </span>
-                    {typeof item.count === 'number' && item.count > 0 && (
+                    {item.badge ? (
                       <span
-                        className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                        className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${
                           isActive
-                            ? 'bg-brand-100 text-brand-700'
-                            : 'bg-slate-100 text-slate-500'
+                            ? 'bg-brand-500 text-white'
+                            : 'bg-gradient-to-r from-brand-500 to-blue-500 text-white'
                         }`}
                       >
-                        {item.count}
+                        {item.badge}
                       </span>
+                    ) : (
+                      typeof item.count === 'number' &&
+                      item.count > 0 && (
+                        <span
+                          className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                            isActive
+                              ? 'bg-brand-100 text-brand-700'
+                              : 'bg-slate-100 text-slate-500'
+                          }`}
+                        >
+                          {item.count}
+                        </span>
+                      )
                     )}
                   </>
                 )}

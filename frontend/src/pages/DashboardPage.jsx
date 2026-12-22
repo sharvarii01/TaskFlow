@@ -9,6 +9,7 @@ import {
   ListTodo,
   Loader,
   Plus,
+  Sparkles,
 } from 'lucide-react';
 import AppShell from '../components/layout/AppShell';
 import StatCard from '../components/dashboard/StatCard';
@@ -97,6 +98,13 @@ export default function DashboardPage() {
               </p>
             </div>
             <div className="flex shrink-0 flex-wrap items-center gap-2.5">
+              <Button
+                variant="secondary"
+                onClick={() => navigate('/assistant')}
+              >
+                <Sparkles className="h-4 w-4 text-brand-500" />
+                Ask AI
+              </Button>
               <Button
                 variant="secondary"
                 onClick={() => navigate('/tasks')}

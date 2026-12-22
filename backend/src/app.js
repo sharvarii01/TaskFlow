@@ -7,6 +7,7 @@ const mongoose = require('mongoose');
 
 const authRoutes = require('./routes/authRoutes');
 const taskRoutes = require('./routes/taskRoutes');
+const aiRoutes = require('./routes/aiRoutes');
 const { notFound, errorHandler } = require('./middleware/errorMiddleware');
 
 const app = express();
@@ -88,9 +89,22 @@ app.get('/api/health', (_req, res) => {
   });
 });
 
+// Rate limit for AI endpoints
+const aiLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 120,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    success: false,
+    message: 'Too many AI requests. Please wait a moment and try again.',
+  },
+});
+
 // API routes
 app.use('/api/auth', authLimiter, authRoutes);
 app.use('/api/tasks', taskRoutes);
+app.use('/api/ai', aiLimiter, aiRoutes);
 
 // Error handlers
 app.use(notFound);
